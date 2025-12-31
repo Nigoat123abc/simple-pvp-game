@@ -1,0 +1,6 @@
+$ bun --hot index.ts
+PVP WebSocket server running on port 3003
+Player connected: bpR4wzp66DcKXGzOAAAB
+nigoat joined queue. Queue size: 1
+Player left queue: bpR4wzp66DcKXGzOAAAB
+Player disconnected: bpR4wzp66DcKXGzOAAAB

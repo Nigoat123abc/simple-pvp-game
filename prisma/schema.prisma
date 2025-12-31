@@ -1,0 +1,35 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Player {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  wins      Int      @default(0)
+  losses    Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  matches1  Match[]  @relation("Player1Matches")
+  matches2  Match[]  @relation("Player2Matches")
+  wonMatches Match[] @relation("MatchWinner")
+}
+
+model Match {
+  id           String   @id @default(cuid())
+  player1Id    String
+  player2Id    String
+  winnerId     String
+  player1Health Int     @default(0)
+  player2Health Int     @default(0)
+  duration     Int
+  createdAt    DateTime @default(now())
+
+  player1 Player @relation("Player1Matches", fields: [player1Id], references: [id])
+  player2 Player @relation("Player2Matches", fields: [player2Id], references: [id])
+  winner  Player @relation("MatchWinner", fields: [winnerId], references: [id])
+}
